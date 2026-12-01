@@ -2,14 +2,15 @@
 # Listed owners are automatically requested for review on matching changes
 # and satisfy the "require review from Code Owners" branch-protection rule.
 
-# Default owner for everything in the repo.
-*                       @vjayaramrh
+# Default owners for everything in the repo. Either owner's approval satisfies
+# the code-owner rule, so each can review the other's PRs.
+*                       @vjayaramrh @clwheel
 
 # Collection code and its contract.
-/plugins/               @vjayaramrh
-/tests/                 @vjayaramrh
+/plugins/               @vjayaramrh @clwheel
+/tests/                 @vjayaramrh @clwheel
 
-# Governance / conventions — change deliberately.
+# Governance / conventions — change deliberately (maintainer only).
 /CLAUDE.md              @vjayaramrh
 /DESIGN.md              @vjayaramrh
 /galaxy.yml             @vjayaramrh

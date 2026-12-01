@@ -170,7 +170,7 @@ This applies to:
 ## Module authoring workflow
 
 > **Status: provisional.** This section (assumptions echo-back, TDD adoption, and
-> the model-selection/cost notes below) is an evolving process being validated
+> the model-selection notes below) is an evolving process being validated
 > with the first modules and may change as contributors join. The *enforced*,
 > non-negotiable rules are in "Module authoring rules" and the "verification
 > checklist" above — those gate merges; the workflow here is guidance.
@@ -188,7 +188,6 @@ This prevents wasted work if assumptions are incorrect.
 ### Workflow Assumptions
 - [ ] Using TDD workflow (spec → tests → module)
 - [ ] Model: [Sonnet 4.5 / Haiku / Hybrid]
-- [ ] Cost tracking: [Yes - will post breakdown / No]
 - [ ] Following CLAUDE.md verification checklist (all 6 sections)
 
 ### Module-Specific Assumptions
@@ -268,10 +267,10 @@ code passes tests but implements the wrong behavior.
 
 See issue #32 for full TDD adoption rationale and research backing.
 
-**Model selection and cost tracking:**
+**Model selection:**
 
 For operational guidance on which model to use per phase (Sonnet vs. Haiku) and
-historical cost data, see [docs/module-workflow-guide.md](docs/module-workflow-guide.md).
+historical cost data (no longer collected), see [docs/module-workflow-guide.md](docs/module-workflow-guide.md).
 All model recommendations are provisional until validated with cluster_info (#10).
 
 ## Before you commit: verification checklist
@@ -447,72 +446,13 @@ This is a documented workflow step, not optional — see lessons-learned.md entr
 
 **Complete workflow order:**
 1. CI checks pass
-2. CodeRabbit findings addressed
+2. Review findings addressed
 3. Threads resolved
-4. **User approves merge**
-5. **Atomically (both in same response):** Post cost breakdown + merge
+4. A code owner approves (branch protection requires one code-owner approval)
+5. **User approves merge** → merge (squash). One approval is enough; don't ask again.
 
-The atomic execution (step 5) ensures cost breakdown is visible in PR discussion before
-PR closes, with no intermediate state where one happens without the other.
-
-**IMPORTANT: One approval for both actions.** When user approves merge, BOTH post
-comment (step 4) and merge (step 5) happen atomically without a second approval.
-Never post the comment and then ask "should I merge now?" — the approval already
-covers both actions.
-
-**Cost breakdown scope:**
-
-**ALL PRs using Claude Code or Claude API require cost breakdown** (module implementations,
-documentation, fixes, refactors — all types). This provides complete visibility into
-Claude usage across the project.
-
-**Exception:** PRs authored manually or using other AI tools (GPT, Gemini, etc.):
-- Note authoring method in PR description ("manual authoring", "ChatGPT-assisted", etc.)
-- Cost breakdown not required (no Claude usage to track)
-- If mixed authoring (Claude + other): estimate Claude's portion in breakdown
-
-**Scope decision matrix:**
-
-| PR Type | Authored With | Cost Breakdown Required? |
-|---------|--------------|--------------------------|
-| Any type | Claude Code/API | ✅ Required (atomic with merge) |
-| Any type | Manual (human only) | ❌ Note "manual" in PR description |
-| Any type | Other AI (GPT, etc.) | ❌ Note tool used in PR description |
-| Any type | Mixed (Claude + other) | ✅ Estimate Claude portion only |
-
-**Cost breakdown timing (strict rule):**
-
-**NEVER post cost breakdown separately from merge.** The atomic behavior exists to prevent
-a state where cost is posted but PR isn't merged, or to avoid asking for a second approval.
-
-**❌ Prohibited patterns:**
-- Posting cost while CI runs (before merge approval)
-- Posting cost after addressing CodeRabbit findings (before merge approval)
-- Posting cost "to be helpful" in anticipation of merge
-- Any cost comment not in the same response as merge execution
-
-**✅ Required pattern:**
-- **ONLY** post cost breakdown in the SAME response that executes merge
-- **Trigger:** User approval to merge ("merge", "go ahead and merge", "please merge")
-- **Action:** Post cost comment + merge command (both tool calls, one response)
-
-**Pre-merge checklist (before executing merge command):**
-```markdown
-- [ ] User approved merge? (if NO: STOP - don't post cost or merge)
-- [ ] Claude used for this PR? (if YES: cost breakdown required - post NOW)
-- [ ] Merge command ready? (execute NOW in THIS response)
-```
-
-**Note:** If this PR was authored manually or with other AI tools, note that in the PR
-description and skip cost breakdown. For Claude-assisted PRs, cost breakdown is always
-required and must be posted atomically with merge.
-
-**If cost was already posted separately:** That's a workflow violation. Note it as a lesson
-learned, fix the process, don't repeat the pattern.
-
-**Why this strict rule:** Removes discretion. Posting early breaks atomic behavior even if
-the end result (cost before merge) is technically correct. The trigger is user approval,
-not CI completion or CodeRabbit review.
+Cost breakdowns are no longer posted on PRs (retired 2026-11-30 — see
+lessons-learned.md "Retiring Per-PR Cost Breakdowns").
 
 ### 7. README.md maintenance (conditional - only when triggered)
 
@@ -608,8 +548,8 @@ Apply conflict-check when the doc prescribes:
 
 1. **Grep for key terms** you're changing:
    ```bash
-   # Example: changing "cost breakdown" workflow
-   grep -n "cost\|breakdown\|merge" CLAUDE.md
+   # Example: changing the merge workflow
+   grep -n "merge\|approve\|thread" CLAUDE.md
    
    # Example: adding new section, check cross-references
    grep -n "§7\|section 7" DESIGN.md

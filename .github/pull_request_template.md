@@ -43,7 +43,6 @@ Read CLAUDE.md (conventions) and DESIGN.md (scope, phasing, idempotency) first.
 - [ ] API contract verified against OpenAPI spec (documented findings)
 - [ ] All applicable test categories covered (see DESIGN.md §8)
 - [ ] Coverage ≥90% (shown in `./run.sh --check` output)
-- [ ] Cost breakdown posted (if tracking costs for this module)
 
 **README.md maintenance (conditional):**
 - [ ] README.md updated (if this PR triggers: module milestone, doc addition, or status change)

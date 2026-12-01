@@ -2,6 +2,10 @@
 
 **Status:** 🏗️ PROVISIONAL - All model recommendations unvalidated until cluster_info (#10) completes.
 
+> **Cost tracking retired (2026-11-30).** Per-PR cost breakdowns are no longer
+> collected. The cost figures below are kept as historical reference; the
+> "Cost Tracking Template" is optional for anyone running their own experiment.
+
 See [api-endpoint-map.md](api-endpoint-map.md) for module→pattern→phase mapping.
 
 ## Purpose
@@ -208,6 +212,7 @@ Use this template when implementing a module. Track tokens at each phase boundar
 | Date | Change | Reason |
 |------|--------|--------|
 | 2026-09-15 | Initial creation | Track costs and validate model selection for cluster_info |
+| 2026-11-30 | Cost tracking retired | Per-PR cost breakdowns dropped once the project gained collaborators |
 
 ---
 

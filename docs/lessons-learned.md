@@ -6,6 +6,43 @@ A chronological journal of issues discovered, resolutions implemented, and lesso
 
 ---
 
+## 2026-11-30: Retiring Per-PR Cost Breakdowns
+
+**Issue:** CLAUDE.md required a cost-breakdown comment on every Claude-assisted PR,
+posted in the same step as the merge. That rule was designed for a single maintainer
+and stopped working once the repo gained a collaborator.
+
+**What happened:** Adding the first collaborator exposed the problems: the person
+merging is often not the author, so they can't know the author's session cost;
+subscription users have no per-PR cost figure, only usage limits; self-reported
+numbers can't be checked; and publishing personal spend is an awkward thing to ask
+of contributors. The pending merge-gate hook (#70) would also have blocked
+collaborators' merges on a missing cost comment.
+
+**Impact:** Left in place, the rule would have made every collaborator's Claude
+session try to post cost comments, and made merges depend on information the merger
+doesn't have.
+
+**How we discovered it:** Reviewing which process rules apply to contributors
+while proposing a slimmer PR template.
+
+**Resolution implemented:** Removed the cost-breakdown workflow from CLAUDE.md §6 and
+the PR template; marked cost tracking as historical in
+`docs/module-workflow-guide.md`; added the collaborator to CODEOWNERS so either owner
+can approve the other's PRs.
+
+**Lesson learned:** Process rules written for one maintainer need a "does this still
+work with several contributors?" review when the team grows.
+
+**Artifacts:** this PR; CLAUDE.md §6; `.github/pull_request_template.md`;
+`.github/CODEOWNERS`; `docs/module-workflow-guide.md`.
+
+**What to do differently:** Keep personal workflow preferences in personal config
+(`CLAUDE.local.md`, `.claude/settings.local.json`); the committed CLAUDE.md is
+loaded by every contributor's Claude session.
+
+---
+
 ## 2026-10-01: A Code-Pattern Change Left Teaching Docs Teaching the Old Pattern
 
 **Issue:** The coarse-guard fix (#59 — `host_action` bind decides bound-vs-unbound by
