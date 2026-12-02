@@ -74,9 +74,11 @@ if ls tests/unit/plugins/modules/test_*.py >/dev/null 2>&1; then
                     no "coverage < ${threshold}% (~${coverage_int}%)"
                 fi
             fi
+        else
+            no "coverage report has no TOTAL line (failing closed)"
         fi
     else
-        skip "coverage report (ansible-test coverage not available)"
+        no "ansible-test coverage report failed (failing closed)"
         cat /tmp/coverage.log 2>/dev/null || true
     fi
 else

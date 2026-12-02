@@ -6,6 +6,39 @@ A chronological journal of issues discovered, resolutions implemented, and lesso
 
 ---
 
+## 2026-12-02: A Documented Gate That Wasn't Enforced (coverage ≥90%)
+
+**Issue:** CONTRIBUTING.md said coverage ≥90% was "enforced locally and in CI", and
+CLAUDE.md called it enforced. CI collected coverage but never checked the minimum, and
+the local gate in `scripts/smoke.sh` printed "skip" (not "FAIL") when the coverage report
+failed, and checked nothing when the report had no TOTAL line.
+
+**What happened:** The CI coverage-report job was deferred in #19 (issue #20) after
+repeated trouble extracting coverage data from Docker, but the docs kept describing the
+intended end state. The local soft-skip was written for "coverage tool not installed"
+and was never revisited.
+
+**Impact:** With a single maintainer always running `./run.sh --check`, the gap was
+invisible. With a collaborator, a PR could merge below 90% with every required check green.
+
+**How we discovered it:** Reviewing which PR-template checkboxes CI already enforces;
+the coverage box turned out to be the only thing guarding the minimum.
+
+**Resolution implemented:** CI's `Units (stable-2.19)` job now runs
+`ansible-test coverage report` and fails below `COVERAGE_MIN` (90), failing closed on a
+missing report or TOTAL line; a new `Build` job runs `ansible-galaxy collection build`;
+`smoke.sh` now fails closed too.
+
+**Lesson learned:** A rule described as "enforced" must point at the check that
+enforces it; when enforcement is deferred, the docs must say so.
+
+**Artifacts:** this PR; `.github/workflows/ci.yml`; `scripts/smoke.sh`; CLAUDE.md.
+
+**What to do differently:** When deferring an enforcement step, update every doc that
+claims it in the same PR, and track the deferral in the issue.
+
+---
+
 ## 2026-11-30: Retiring Per-PR Cost Breakdowns
 
 **Issue:** CLAUDE.md required a cost-breakdown comment on every Claude-assisted PR,

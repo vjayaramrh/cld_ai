@@ -130,8 +130,10 @@ read it before adding a module.
     and the CI `Integration` job **when the first state-based module lands**, not
     before. (That trigger has now fired — `infra_env` and `host_action` are
     merged; building this layer is tracked in issue #66.)
-  - **Coverage (≥90% enforced):** `./run.sh --check` runs `ansible-test units --coverage`
-    and enforces a 90% minimum (total coverage, with branch coverage tracked).
+  - **Coverage (≥90% enforced locally and in CI):** `./run.sh --check` runs
+    `ansible-test units --coverage` and enforces a 90% minimum (total coverage, with
+    branch coverage tracked); CI enforces the same minimum in the `Units (stable-2.19)`
+    job (`COVERAGE_MIN` in `ci.yml`). Both gates fail closed if no report is produced.
     Shows missing lines and partially-covered branches. Branch coverage catches
     untested conditional paths (e.g., a check-mode branch that never fires).
     Execution-based coverage complements CodeRabbit's pattern-based review.
@@ -490,7 +492,8 @@ Everything runs in a container (Docker or Podman) — no host deps. Verify with:
 ```
 
 Inside the container, `ansible-test` runs WITHOUT `--docker` (already containerized);
-CI uses `--docker`. Coverage report shows missing lines and partial branches.
+CI uses `--docker`, enforces coverage ≥90%, and builds the collection (`Build` job).
+Coverage report shows missing lines and partial branches.
 
 ## Git workflow
 

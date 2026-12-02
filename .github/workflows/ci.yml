@@ -14,6 +14,7 @@ concurrency:
 env:
   NAMESPACE: openshift_lab
   COLLECTION_NAME: assisted_installer
+  COVERAGE_MIN: 90
 
 jobs:
   sanity:
@@ -84,4 +85,49 @@ jobs:
 
       - name: Run unit tests
         run: ansible-test units --docker --color --coverage
+        working-directory: ./ansible_collections/${{ env.NAMESPACE }}/${{ env.COLLECTION_NAME }}
+
+      # Coverage gate (CLAUDE.md: >=90%). Runs on the newest ansible-core only —
+      # the code under test is identical across the matrix. Fails closed: a
+      # missing report or unparseable TOTAL line fails the job.
+      - name: Enforce coverage >= ${{ env.COVERAGE_MIN }}%
+        if: matrix.ansible == 'stable-2.19'
+        run: |
+          set -euo pipefail
+          ansible-test coverage report --docker --color --show-missing | tee /tmp/coverage.txt
+          pct="$(awk '$1 == "TOTAL" {gsub("%", "", $NF); print $NF}' /tmp/coverage.txt)"
+          if [ -z "${pct}" ]; then
+            echo "::error::No TOTAL line in the coverage report; failing closed."
+            exit 1
+          fi
+          if awk -v p="${pct}" -v m="${COVERAGE_MIN}" 'BEGIN { exit !(p + 0 >= m + 0) }'; then
+            echo "Coverage ${pct}% >= ${COVERAGE_MIN}%"
+          else
+            echo "::error::Coverage ${pct}% is below the ${COVERAGE_MIN}% minimum."
+            exit 1
+          fi
+        working-directory: ./ansible_collections/${{ env.NAMESPACE }}/${{ env.COLLECTION_NAME }}
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout into collection path
+        uses: actions/checkout@v4
+        with:
+          path: ansible_collections/${{ env.NAMESPACE }}/${{ env.COLLECTION_NAME }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ansible-core (stable-2.19)
+        run: >-
+          pip install
+          "https://github.com/ansible/ansible/archive/stable-2.19.tar.gz"
+          --disable-pip-version-check
+
+      - name: Build the collection
+        run: ansible-galaxy collection build --output-path /tmp/build
         working-directory: ./ansible_collections/${{ env.NAMESPACE }}/${{ env.COLLECTION_NAME }}
