@@ -151,8 +151,8 @@ The workflow a contributor (human or agent-assisted) follows:
 4. **Verify what the gates can't** — read the diff, check it against the spec, and
    confirm `EXAMPLES` are thorough for the module's kind, not a stub. **You own
    correctness** — generated code is a starting point, not a merge-ready artifact.
-5. **Merge at the gate** — CodeRabbit reviews automatically (advisory); a human
-   approves. Link the PR with `Closes #<n>` so the board moves it to Done.
+5. **Merge at the gate** — request a CodeRabbit review with `@coderabbitai review`
+   (advisory); a code owner approves and all review conversations are resolved. Link the PR with `Closes #<n>` so the board moves it to Done.
 
 Visually, that loop looks like this — *think* (steps 1–2), *classify* (the one
 decision that drives the rest, detailed in [DESIGN.md §4](../DESIGN.md#4-per-resource-idempotency-model)),

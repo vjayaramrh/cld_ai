@@ -213,13 +213,13 @@ git push origin module/YOUR_MODULE
 - Title: "Add YOUR_MODULE module"
 - Body: Use the template, link to issue with "Closes #N"
 - Wait for CI (all required checks must pass)
-- Wait for CodeRabbit review
-- Address any comments
+- Request a CodeRabbit review: comment `@coderabbitai review`
+- Address any comments and resolve each conversation
 
 **Review process:**
-1. CodeRabbit reviews automatically (usually within minutes)
-2. Address automated findings
-3. Human reviews (requires 1 approval to merge)
+1. CodeRabbit reviews when requested (`@coderabbitai review`, usually within minutes)
+2. Address its findings and resolve each conversation (required to merge)
+3. A code owner reviews (1 approval required to merge)
 4. Merge! The issue auto-closes
 
 **Checkpoint - you're ready for the next step when:**

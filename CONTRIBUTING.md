@@ -139,13 +139,16 @@ pre-commit run --all-files
 
 ## Pull requests
 
-- `main` is protected: PRs require passing CI (sanity, units, lint) and one
-  approving review before merge. Fill in `.github/pull_request_template.md`.
-- **Coverage ≥90%** verified locally via `./run.sh --check` before opening PR.
+- `main` is protected: PRs require passing CI (sanity, units, lint, collection
+  build, secret scan), one approving review from a code owner, and every review
+  conversation resolved before merge. Fill in `.github/pull_request_template.md`.
+- **Coverage ≥90%** (on `plugins/`) is enforced by CI in the `Units (stable-2.19)`
+  check. Run `./run.sh --check` locally to see the same report before pushing.
 - **Link the PR to its module issue** with `Closes #<n>` — merging then closes the
   issue and the board moves it to **Done** automatically.
 - **Lessons learned (when applicable):** If your work uncovered a process gap, non-obvious
   API behavior, or systemic issue, add an entry to `docs/lessons-learned.md`. Not required
   for routine module work — see CLAUDE.md §5 for when to document.
-- [CodeRabbit](https://github.com/apps/coderabbitai) reviews PRs automatically
-  (config in `.coderabbit.yaml`); treat its comments as advisory.
+- [CodeRabbit](https://github.com/apps/coderabbitai) reviews on request: comment
+  `@coderabbitai review` once the PR is ready (automatic reviews are off for this
+  repo). Config is in `.coderabbit.yaml`; treat its comments as advisory.

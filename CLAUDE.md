@@ -398,6 +398,9 @@ recording a lesson is only required when the evaluation says "yes."
 
 ### 6. PR hygiene and review workflow
 
+**Opening the PR:** fill in `.github/pull_request_template.md` and pass it with
+`gh pr create --body-file <file>`. Never use a bare `--body` that skips the template.
+
 **After opening the PR:**
 
 - [ ] **Update status tracking documents** — If this PR completes tracked work
