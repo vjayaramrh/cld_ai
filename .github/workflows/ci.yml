@@ -94,7 +94,7 @@ jobs:
         if: matrix.ansible == 'stable-2.19'
         run: |
           set -euo pipefail
-          ansible-test coverage report --docker --color --show-missing | tee /tmp/coverage.txt
+          ansible-test coverage report --requirements --color --show-missing | tee /tmp/coverage.txt
           pct="$(awk '$1 == "TOTAL" {gsub("%", "", $NF); print $NF}' /tmp/coverage.txt)"
           if [ -z "${pct}" ]; then
             echo "::error::No TOTAL line in the coverage report; failing closed."
