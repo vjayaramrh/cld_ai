@@ -27,10 +27,14 @@ the coverage box turned out to be the only thing guarding the minimum.
 **Resolution implemented:** CI's `Units (stable-2.19)` job now runs
 `ansible-test coverage report` and fails below `COVERAGE_MIN` (90), failing closed on a
 missing report or TOTAL line; a new `Build` job runs `ansible-galaxy collection build`;
-`smoke.sh` now fails closed too.
+`smoke.sh` now fails closed too. The first CI run also showed that the report's TOTAL
+included the unit-test files themselves (869 of 1,207 statements, ~98% covered), which
+inflated the figure: 97% overall vs 93.8% for `plugins/`. Both gates now report on
+`--include 'plugins/*'` only.
 
 **Lesson learned:** A rule described as "enforced" must point at the check that
-enforces it; when enforcement is deferred, the docs must say so.
+enforces it; when enforcement is deferred, the docs must say so. And check *what* a
+coverage number measures — test code counted in the total hides real gaps.
 
 **Artifacts:** this PR; `.github/workflows/ci.yml`; `scripts/smoke.sh`; CLAUDE.md.
 

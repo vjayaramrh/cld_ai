@@ -49,7 +49,7 @@ if ls tests/unit/plugins/modules/test_*.py >/dev/null 2>&1; then
 
     # Generate coverage report (show missing lines for gaps)
     section "coverage report"
-    if ansible-test coverage report --show-missing >/tmp/coverage.log 2>&1; then
+    if ansible-test coverage report --show-missing --include 'plugins/*' >/tmp/coverage.log 2>&1; then
         # Show the full report
         cat /tmp/coverage.log
 
